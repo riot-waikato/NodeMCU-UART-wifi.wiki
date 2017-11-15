@@ -12,6 +12,16 @@ The command to flash the firmware is:
 
     esptool.py --port <usbport> write_flash -fm qio -fs 4m 0x0 <firmware_file>
 
+# Cross-Compiling Lua Files
+
+Since the ESP Thing has limited space, compiling the Lua files before uploading them to the Thing is very important. If this is not done, the ESP will reset with a low memory error.
+
+You will need to clone the [NodeMCU firmware](https://github.com/nodemcu/nodemcu-firmware) and run:
+
+    lua tools/cross-lua.lua
+
+in the main directory of that repository. This produces an executable called luac.cross.
+
 # Uploading Lua Files
 
 1. Open ESPlorer.
