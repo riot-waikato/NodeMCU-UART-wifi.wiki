@@ -5,4 +5,7 @@ Use the [Cloud Build Service](https://nodemcu-build.com/) to build the firmware.
 
 # Flashing NodeMCU Firmware
 [Official documentation](https://nodemcu.readthedocs.io/en/master/en/flash/)
+To program the ESP Thing, the DTR pins must be connected. Depending on which particular board you have, there may be pins soldered which can be connected by plugging them into the same row on a breadboard, or you may have to improvise with wire. (The connection between the pins was cut so that the UART could be used.)
 
+The command to flash the firmware is:
+    esptool.py --port <usbport> write_flash -fm qio -fs 4m 0x0 <firmware_file>
