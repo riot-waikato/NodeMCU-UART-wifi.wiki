@@ -14,9 +14,14 @@ The command to flash the firmware is:
 
 # Cross-Compiling Lua Files
 
+[Official documentation](https://nodemcu.readthedocs.io/en/master/en/build/)
+
 Since the ESP Thing has limited space, compiling the Lua files before uploading them to the Thing is very important. If this is not done, the ESP will reset with a low memory error.
 
-You will need to clone the [NodeMCU firmware](https://github.com/nodemcu/nodemcu-firmware) and run:
+You will need to clone the [NodeMCU firmware](https://github.com/nodemcu/nodemcu-firmware) and build it. Refer to the official documentation to change the build settings appropriately. Then build the firmware with
+    make
+
+**Work in Progress:** Create an executable that will cross-compile Lua code with:
 
     lua tools/cross-lua.lua
 
